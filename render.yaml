@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: ramverse-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run install:all && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TIMEZONE
+        value: Asia/Kolkata
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: ./data/ramverse.db
+      - key: UPLOAD_DIR
+        value: ./data/uploads
+      - key: MAX_PDF_SIZE_MB
+        value: "15"
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+    # For permanent SQLite & PDF storage across restarts/redeploys,
+    # upgrade to a paid Render plan (Starter+), uncomment this disk block,
+    # and update DATABASE_PATH=/var/data/ramverse.db and UPLOAD_DIR=/var/data/uploads:
+    # disk:
+    #   name: ramverse-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
